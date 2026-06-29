@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+<title>排版设计参考</title>
+<style>
+/* ===== Reset & Base ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC",sans-serif;background:#f0f1f3;color:#1a1a1a;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+
+/* ===== Header ===== */
+.header{flex-shrink:0;background:#fff;border-bottom:1px solid #e5e7eb;padding:0 24px;height:52px;display:flex;align-items:center;gap:10px;}
+.header h1{font-size:1.05rem;font-weight:600;letter-spacing:0.02em;color:#111}
+.header .badge{font-size:0.65rem;background:#eef2ff;color:#4f46e5;padding:2px 8px;border-radius:4px;font-weight:500}
+
+/* ===== Main Layout ===== */
+.main{flex:1;display:flex;overflow:hidden}
+
+/* ===== Sidebar ===== */
+.sidebar{width:280px;flex-shrink:0;background:#fff;border-right:1px solid #e5e7eb;overflow-y:auto;padding:20px 18px 28px;display:flex;flex-direction:column;gap:20px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:2px}
+
+.panel h3{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#6b7280;margin-bottom:10px}
+
+/* Input fields */
+.input-group{display:flex;flex-direction:column;gap:8px}
+.input-group input,.input-group textarea{width:100%;padding:9px 12px;border:1px solid #e5e7eb;border-radius:6px;font-size:0.88rem;font-family:inherit;background:#fafafa;transition:border-color .15s,background .15s;outline:none;color:#1a1a1a}
+.input-group input:focus,.input-group textarea:focus{border-color:#6366f1;background:#fff;box-shadow:0 0 0 3px rgba(99,102,241,0.1)}
+.input-group input::placeholder,.input-group textarea::placeholder{color:#9ca3af}
+.input-group textarea{min-height:72px;resize:vertical;line-height:1.5}
+
+/* Typography controls */
+.input-group textarea{resize:vertical;line-height:1.5}
+#inputTitle{min-height:48px}
+#inputSubtitle{min-height:36px}
+#inputBody{min-height:72px}
+.input-field{display:flex;flex-direction:column;gap:4px}
+.input-field label{font-size:0.72rem;color:#6b7280;font-weight:500;letter-spacing:0.02em}
+.slider-row{display:flex;align-items:center;gap:5px;padding:2px 0}
+.sr-label{font-size:0.6rem;color:#9ca3af;flex-shrink:0;min-width:20px}
+.sr-slider{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:#e5e7eb;border-radius:3px;outline:none;cursor:pointer;margin:0}
+.sr-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#6366f1;border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,0.12);cursor:pointer}
+.sr-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#6366f1;border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,0.12);cursor:pointer}
+.sr-value{font-size:0.63rem;color:#6b7280;min-width:30px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.ic-select{width:100%;padding:3px 2px;border:1px solid #e5e7eb;border-radius:3px;font-size:0.66rem;background:#fafafa;outline:none;font-family:inherit;cursor:pointer;line-height:1.3}
+.ic-select:focus{border-color:#6366f1}
+.control-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;gap:8px}
+.control-row label{font-size:0.75rem;color:#6b7280;font-weight:500;flex-shrink:0;min-width:44px}
+.btn-group{display:flex;gap:2px;flex:1}
+.btn-group .ctrl-btn{padding:5px 10px;border:1px solid #e5e7eb;border-radius:4px;background:#fafafa;cursor:pointer;font-size:0.73rem;color:#4b5563;transition:all .12s;font-family:inherit;flex:1;text-align:center}
+.btn-group .ctrl-btn:first-child{border-radius:4px 0 0 4px}
+.btn-group .ctrl-btn:last-child{border-radius:0 4px 4px 0}
+.btn-group .ctrl-btn:not(:first-child):not(:last-child){border-radius:0}
+.btn-group .ctrl-btn:hover{background:#eef2ff;color:#4338ca}
+.btn-group .ctrl-btn.active{background:#eef2ff;border-color:#6366f1;color:#4338ca;font-weight:600;z-index:1}
+.range-row{display:flex;align-items:center;gap:8px;padding:3px 0}
+.range-row label{font-size:0.75rem;color:#6b7280;font-weight:500;flex-shrink:0;min-width:44px}
+.range-row input[type=range]{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:#e5e7eb;border-radius:2px;outline:none;cursor:pointer}
+.range-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#6366f1;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.15);cursor:pointer}
+.range-row input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#6366f1;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.15);cursor:pointer}
+.range-row .range-val{font-size:0.73rem;color:#6b7280;min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0}
+.toggle-row label{font-size:0.75rem;color:#6b7280;font-weight:500;min-width:44px}
+.toggle-btn{width:36px;height:36px;border:1px solid #e5e7eb;border-radius:6px;background:#fafafa;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#4b5563;transition:all .12s;font-family:inherit}
+.toggle-btn:hover{background:#eef2ff;color:#4338ca}
+.toggle-btn.active{background:#eef2ff;border-color:#6366f1;color:#4338ca;font-weight:600}
+.panel-divider{border:none;border-top:1px solid #f0f0f0;margin:2px 0}
+
+/* Upload */
+.upload-area{position:relative;margin-top:2px}
+.upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px dashed #d1d5db;border-radius:6px;font-size:0.82rem;color:#6b7280;background:#fafafa;cursor:pointer;transition:border-color .15s,background .15s}
+.upload-area:hover .upload-btn{border-color:#6366f1;background:#f5f3ff;color:#4f46e5}
+.upload-preview{margin-top:8px;position:relative;border-radius:6px;overflow:hidden;display:none}
+.upload-preview.has-image{display:block}
+.upload-preview img{width:100%;height:100px;object-fit:cover;display:block;border-radius:6px}
+.upload-preview .remove-img{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,0.55);color:#fff;font-size:14px;line-height:22px;text-align:center;cursor:pointer;transition:background .15s}
+.upload-preview .remove-img:hover{background:rgba(0,0,0,0.8)}
+
+/* Color swatches */
+.color-swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color .2s,transform .15s;flex-shrink:0;position:relative}
+.swatch:hover{transform:scale(1.12)}
+.swatch.active{border-color:#1a1a1a;box-shadow:0 0 0 2px #fff,0 0 0 4px #1a1a1a}
+.swatch[data-color=black]{background:#1a1a1a}
+.swatch[data-color=white]{background:#f5f5f0;border-color:#d1d5db}
+.swatch[data-color=white].active{border-color:#1a1a1a}
+.swatch[data-color=blue]{background:#1e40af}
+.swatch[data-color=red]{background:#b91c1c}
+.swatch[data-color=green]{background:#065f46}
+.swatch[data-color=gold]{background:#a16207}
+.swatch-label{font-size:0.65rem;color:#9ca3af;text-align:center;padding-top:4px}
+
+/* Layout grid */
+.layout-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.layout-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 4px 8px;border:1px solid #e5e7eb;border-radius:6px;background:#fafafa;cursor:pointer;font-size:0.75rem;color:#4b5563;transition:all .15s;font-family:inherit;line-height:1.2}
+.layout-btn:hover{border-color:#c7d2fe;background:#eef2ff;color:#4338ca}
+.layout-btn.active{background:#eef2ff;border-color:#6366f1;color:#4338ca;font-weight:600}
+.layout-btn .icon{display:flex;gap:2px;align-items:center;justify-content:center}
+.layout-btn .icon span{display:block;background:#9ca3af;border-radius:1px}
+.layout-btn.active .icon span{background:#6366f1}
+
+/* ===== Canvas Area ===== */
+.canvas-area{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;background:#f0f1f3}
+.preview-container{background:#fff;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,0.07),0 1px 4px rgba(0,0,0,0.04);overflow:hidden;width:100%;max-width:540px;aspect-ratio:3/4;position:relative}
+#preview{width:100%;height:100%;position:relative;overflow:hidden;font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+/* ===== Layout Theme Variables (applied via JS) ===== */
+.theme-black{--primary:#1a1a1a;--secondary:#4b5563;--bg:#ffffff;--accent:#1a1a1a;--overlay:rgba(26,26,26,0.35);--muted:#9ca3af;--light-bg:#f3f4f6}
+.theme-white{--primary:#374151;--secondary:#6b7280;--bg:#fafaf7;--accent:#1a1a1a;--overlay:rgba(55,65,81,0.30);--muted:#9ca3af;--light-bg:#f0efec}
+.theme-blue{--primary:#1e3a5f;--secondary:#4b6a8a;--bg:#f8faff;--accent:#1e40af;--overlay:rgba(30,58,95,0.40);--muted:#94a3b8;--light-bg:#eef4ff}
+.theme-red{--primary:#7f1d1d;--secondary:#9f4a4a;--bg:#fef8f8;--accent:#b91c1c;--overlay:rgba(127,29,29,0.40);--muted:#c7a0a0;--light-bg:#fef2f2}
+.theme-green{--primary:#064e3b;--secondary:#3b7a69;--bg:#f6faf8;--accent:#065f46;--overlay:rgba(6,78,59,0.40);--muted:#8baaa0;--light-bg:#ecfdf5}
+.theme-gold{--primary:#713f12;--secondary:#9e7520;--bg:#fefcf5;--accent:#a16207;--overlay:rgba(113,63,18,0.40);--muted:#c5a664;--light-bg:#fefce8}
+
+#preview{background:var(--bg)}
+
+/* ===== Layout Output Styles (shared by renderers) ===== */
+.l-content{width:100%;height:100%;position:relative;display:flex;flex-direction:column}
+.l-title{font-weight:800;line-height:1.1;letter-spacing:-0.02em;color:var(--primary);transition:all .15s}
+.l-subtitle{font-weight:500;line-height:1.3;letter-spacing:0.04em;color:var(--secondary);transition:all .15s}
+.l-title,.l-subtitle{white-space:pre-wrap}
+.l-body{font-weight:400;line-height:1.6;color:var(--secondary);transition:all .15s}
+.l-image{background:var(--light-bg);overflow:hidden;transition:all .15s}
+.l-image img{width:100%;height:100%;object-fit:cover;display:block}
+.l-accent-bar{background:var(--accent);flex-shrink:0}
+.l-accent-dot{background:var(--accent);border-radius:50%;flex-shrink:0}
+
+/* Typography CSS variables (set via JS) — override layout-level defaults */
+#preview{--title-fs:2.2rem;--title-fw:800;--title-ls:-0.02em;--title-tt:none;--body-ls:0em;--ff:inherit;--subtitle-fs:0.85rem;--body-fs:0.7rem}
+#preview{--title-fs:2.2rem;--title-fw:800;--title-ls:-0.02em;--title-tt:none;--body-ls:0em;--ff:inherit;--subtitle-fs:0.85rem;--body-fs:0.7rem;--subtitle-fw:500;--body-fw:400;--subtitle-ls:0em}
+.l-body{white-space:pre-wrap}
+.layout-centered .l-title{font-size:var(--title-fs);font-weight:var(--title-fw);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.layout-left .l-title{font-size:var(--title-fs,clamp(1.5rem,4.5vw,2.4rem));font-weight:var(--title-fw);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.layout-grid-view .l-title{font-size:var(--title-fs,clamp(1.1rem,3vw,1.6rem));font-weight:var(--title-fw);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.layout-asymmetric .l-title{font-size:var(--title-fs,clamp(1.8rem,5.5vw,3rem));font-weight:var(--title-fw);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.layout-split .l-title{font-size:var(--title-fs,clamp(1.3rem,4vw,2rem));font-weight:var(--title-fw);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.layout-fullbleed .l-title{font-size:var(--title-fs,clamp(1.6rem,5vw,2.6rem));font-weight:var(--title-fw);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.layout-minimal .l-title{font-size:var(--title-fs,clamp(0.95rem,2.5vw,1.4rem));font-weight:var(--title-fw);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.layout-diagonal .l-title{font-size:var(--title-fs,clamp(1.6rem,5vw,2.6rem));font-weight:var(--title-fw);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.l-subtitle{letter-spacing:var(--body-ls,0em)}
+.l-subtitle{letter-spacing:var(--subtitle-ls,0em)}
+.l-body{letter-spacing:var(--body-ls,0em)}
+.layout-minimal .l-subtitle{letter-spacing:calc(var(--body-ls,0em) + 0.06em)}
+.layout-minimal .l-subtitle{letter-spacing:calc(var(--subtitle-ls,0em) + 0.06em)}
+.layout-minimal .l-title{letter-spacing:calc(var(--title-ls,-0.02em) + 0.06em)}
+
+/* Font-size overrides for subtitle & body */
+.l-subtitle{font-weight:var(--subtitle-fw,500)}
+.l-body{font-weight:var(--body-fw,400)}
+.layout-centered .l-body{font-size:var(--body-fs,clamp(0.65rem,1.4vw,0.78rem))}
+.layout-left .l-body{font-size:var(--body-fs,clamp(0.6rem,1.3vw,0.72rem))}
+.layout-grid-view .l-body{font-size:var(--body-fs,clamp(0.5rem,1.1vw,0.63rem))}
+.layout-asymmetric .l-body{font-size:var(--body-fs,clamp(0.5rem,1.1vw,0.6rem))}
+.layout-split .l-body{font-size:var(--body-fs,clamp(0.5rem,1.1vw,0.65rem))}
+.layout-fullbleed .l-body{font-size:var(--body-fs,clamp(0.6rem,1.3vw,0.7rem))}
+.layout-minimal .l-body{font-size:var(--body-fs,clamp(0.5rem,1vw,0.55rem))}
+.layout-diagonal .l-body{font-size:var(--body-fs,clamp(0.5rem,1.1vw,0.65rem))}
+.layout-centered .l-subtitle{font-size:var(--subtitle-fs,clamp(0.75rem,1.8vw,0.95rem))}
+.layout-left .l-subtitle{font-size:var(--subtitle-fs,clamp(0.7rem,1.6vw,0.85rem))}
+.layout-grid-view .l-subtitle{font-size:var(--subtitle-fs,clamp(0.55rem,1.2vw,0.7rem))}
+.layout-asymmetric .l-subtitle{font-size:var(--subtitle-fs,clamp(0.6rem,1.3vw,0.75rem))}
+.layout-split .l-subtitle{font-size:var(--subtitle-fs,clamp(0.6rem,1.3vw,0.75rem))}
+.layout-fullbleed .l-subtitle{font-size:var(--subtitle-fs,clamp(0.7rem,1.6vw,0.85rem))}
+.layout-minimal .l-subtitle{font-size:var(--subtitle-fs,clamp(0.55rem,1.2vw,0.65rem))}
+.layout-diagonal .l-subtitle{font-size:var(--subtitle-fs,clamp(0.65rem,1.4vw,0.8rem))}
+
+/* Number input for font sizes */
+.fs-row{display:flex;align-items:center;gap:6px;padding:3px 0}
+.fs-row label{font-size:0.73rem;color:#6b7280;font-weight:500;min-width:44px;flex-shrink:0}
+.fs-row .fs-input{width:56px;padding:4px 6px;border:1px solid #e5e7eb;border-radius:4px;font-size:0.78rem;font-family:inherit;background:#fafafa;outline:none;text-align:center;transition:border-color .15s}
+.fs-row .fs-input:focus{border-color:#6366f1;background:#fff;box-shadow:0 0 0 2px rgba(99,102,241,0.1)}
+.fs-row .fs-unit{font-size:0.68rem;color:#9ca3af;min-width:28px}
+
+/* ===== Centered Layout ===== */
+.layout-centered .l-content{align-items:center;justify-content:center;padding:12%;text-align:center}
+.layout-centered .l-image{width:45%;aspect-ratio:4/3;border-radius:4px;margin-bottom:5%}
+.layout-centered .l-title{font-size:clamp(1.6rem,5vw,2.6rem);margin-bottom:2%}
+.layout-centered .l-subtitle{font-size:clamp(0.75rem,1.8vw,0.95rem);margin-bottom:6%}
+.layout-centered .l-body{font-size:clamp(0.65rem,1.4vw,0.78rem);max-width:80%;color:var(--muted)}
+.layout-centered .l-accent-bar{width:40px;height:3px;margin-bottom:5%}
+
+/* ===== Left-aligned Layout ===== */
+.layout-left .l-content{padding:10% 12%;justify-content:center}
+.layout-left .l-image{width:55%;aspect-ratio:4/3;border-radius:4px;margin-bottom:5%}
+.layout-left .l-title{font-size:clamp(1.5rem,4.5vw,2.4rem);margin-bottom:1.5%}
+.layout-left .l-subtitle{font-size:clamp(0.7rem,1.6vw,0.85rem);margin-bottom:5%}
+.layout-left .l-body{font-size:clamp(0.6rem,1.3vw,0.72rem);max-width:70%;margin-bottom:4%}
+.layout-left .l-accent-bar{width:32px;height:3px;margin-bottom:0}
+
+/* ===== Grid Layout ===== */
+.layout-grid-view .l-content{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:0;gap:0}
+.layout-grid-view .l-content>*{display:flex;flex-direction:column;justify-content:center;padding:10%;overflow:hidden}
+.layout-grid-view .l-image{grid-column:1;grid-row:1/3;padding:0!important;background:var(--light-bg)}
+.layout-grid-view .l-image img{height:100%}
+.layout-grid-view .l-title{font-size:clamp(1.1rem,3vw,1.6rem);margin-bottom:3%}
+.layout-grid-view .l-subtitle{font-size:clamp(0.55rem,1.2vw,0.7rem);margin-bottom:4%}
+.layout-grid-view .l-body{font-size:clamp(0.5rem,1.1vw,0.63rem)}
+.layout-grid-view .cell-text{grid-column:2;grid-row:1}
+.layout-grid-view .cell-body{grid-column:2;grid-row:2;background:var(--light-bg)}
+.layout-grid-view .l-accent-bar{width:28px;height:2px;margin-bottom:4%}
+
+/* ===== Asymmetric Layout ===== */
+.layout-asymmetric .l-content{padding:0}
+.layout-asymmetric .l-image{position:absolute;top:0;right:0;width:55%;height:60%}
+.layout-asymmetric .l-image img{height:100%}
+.layout-asymmetric .l-title{position:absolute;bottom:28%;left:8%;font-size:clamp(1.8rem,5.5vw,3rem);max-width:55%;z-index:2}
+.layout-asymmetric .l-subtitle{position:absolute;bottom:18%;left:8%;font-size:clamp(0.6rem,1.3vw,0.75rem)}
+.layout-asymmetric .l-body{position:absolute;bottom:5%;left:8%;font-size:clamp(0.5rem,1.1vw,0.6rem);max-width:55%}
+.layout-asymmetric .l-accent-bar{position:absolute;top:8%;left:8%;width:4px;height:50px}
+
+/* ===== Split Layout ===== */
+.layout-split .l-content{flex-direction:row;padding:0}
+.layout-split .l-image{width:50%;height:100%;flex-shrink:0}
+.layout-split .l-image img{height:100%}
+.layout-split .split-text{width:50%;padding:10% 8%;display:flex;flex-direction:column;justify-content:center}
+.layout-split .l-title{font-size:clamp(1.3rem,4vw,2rem);margin-bottom:3%}
+.layout-split .l-subtitle{font-size:clamp(0.6rem,1.3vw,0.75rem);margin-bottom:5%}
+.layout-split .l-body{font-size:clamp(0.5rem,1.1vw,0.65rem)}
+.layout-split .l-accent-bar{width:32px;height:3px;margin-bottom:5%}
+
+/* ===== Full-bleed Layout ===== */
+.layout-fullbleed .l-content{padding:0}
+.layout-fullbleed .l-image{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.layout-fullbleed .l-image::after{content:'';position:absolute;inset:0;background:var(--overlay);z-index:1}
+.layout-fullbleed .l-image img{height:100%}
+.layout-fullbleed .full-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10%;z-index:2;color:#fff}
+.layout-fullbleed .l-title{color:#fff;font-size:clamp(1.6rem,5vw,2.6rem);margin-bottom:2%;text-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.layout-fullbleed .l-subtitle{color:rgba(255,255,255,0.8);font-size:clamp(0.7rem,1.6vw,0.85rem);margin-bottom:6%}
+.layout-fullbleed .l-body{color:rgba(255,255,255,0.65);font-size:clamp(0.6rem,1.3vw,0.7rem);max-width:75%}
+.layout-fullbleed .l-accent-bar{width:40px;height:3px;background:rgba(255,255,255,0.7);margin-bottom:5%}
+
+/* ===== Minimal Layout ===== */
+.layout-minimal .l-content{padding:10% 12%;justify-content:center}
+.layout-minimal .l-image{width:30%;aspect-ratio:1/1;border-radius:50%;margin-bottom:8%;align-self:flex-end}
+.layout-minimal .l-title{font-size:clamp(0.95rem,2.5vw,1.4rem);margin-bottom:1%;font-weight:300;letter-spacing:0.08em;text-transform:uppercase}
+.layout-minimal .l-subtitle{font-size:clamp(0.55rem,1.2vw,0.65rem);margin-bottom:10%;letter-spacing:0.12em;text-transform:uppercase}
+.layout-minimal .l-body{font-size:clamp(0.5rem,1vw,0.55rem);max-width:55%;color:var(--muted);line-height:1.8}
+.layout-minimal .l-accent-bar{width:24px;height:1px;margin-bottom:8%;opacity:0.4}
+
+/* ===== Diagonal Layout ===== */
+.layout-diagonal .l-content{padding:0;overflow:hidden}
+.layout-diagonal .l-image{position:absolute;top:-10%;right:-20%;width:70%;height:75%;clip-path:polygon(20% 0,100% 0,100% 100%,0 85%);transform:rotate(8deg)}
+.layout-diagonal .l-image img{height:100%}
+.layout-diagonal .l-image::after{content:'';position:absolute;inset:0;background:var(--overlay);z-index:1}
+.layout-diagonal .l-title{position:absolute;bottom:30%;left:8%;font-size:clamp(1.6rem,5vw,2.6rem);max-width:50%;z-index:2;transform:rotate(-3deg);transform-origin:left bottom;text-shadow:0 2px 4px rgba(0,0,0,0.06)}
+.layout-diagonal .l-subtitle{position:absolute;bottom:20%;left:8%;font-size:clamp(0.65rem,1.4vw,0.8rem);z-index:2;transform:rotate(-3deg);transform-origin:left bottom}
+.layout-diagonal .l-body{position:absolute;bottom:5%;left:8%;font-size:clamp(0.5rem,1.1vw,0.65rem);max-width:42%;z-index:2;color:var(--muted)}
+.layout-diagonal .l-accent-bar{position:absolute;top:8%;right:8%;width:4px;height:60px;transform:rotate(15deg);opacity:0.3}
+
+/* !important overrides: ensure CSS variables beat original layout font-sizes */
+.layout-centered .l-title,.layout-left .l-title,.layout-grid-view .l-title,.layout-asymmetric .l-title,.layout-split .l-title,.layout-fullbleed .l-title,.layout-minimal .l-title,.layout-diagonal .l-title{font-size:var(--title-fs) !important}
+.layout-centered .l-body,.layout-left .l-body,.layout-grid-view .l-body,.layout-asymmetric .l-body,.layout-split .l-body,.layout-fullbleed .l-body,.layout-minimal .l-body,.layout-diagonal .l-body{font-size:var(--body-fs) !important}
+.layout-centered .l-subtitle,.layout-left .l-subtitle,.layout-grid-view .l-subtitle,.layout-asymmetric .l-subtitle,.layout-split .l-subtitle,.layout-fullbleed .l-subtitle,.layout-minimal .l-subtitle,.layout-diagonal .l-subtitle{font-size:var(--subtitle-fs) !important}
+
+/* ===== Responsive ===== */
+@media (max-width:768px){
+  body{overflow:auto}
+  .main{flex-direction:column;overflow:auto}
+  .sidebar{width:100%;border-right:none;border-bottom:1px solid #e5e7eb;padding:16px;gap:14px;max-height:55vh;overflow-y:auto}
+  .canvas-area{padding:16px;min-height:60vh}
+  .preview-container{max-width:100%;aspect-ratio:3/4}
+  .layout-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:420px){
+  .sidebar{padding:12px;max-height:50vh}
+  .layout-grid{grid-template-columns:repeat(2,1fr)}
+  .canvas-area{padding:12px;min-height:55vh}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <h1>排版设计参考</h1>
+  <span class="badge">v1</span>
+</header>
+
+<!-- ===== Main ===== -->
+<div class="main">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Content Input -->
+    <section class="panel">
+      <h3>内容编辑</h3>
+      <div class="input-group">
+        <div class="input-field">
+          <label>大标题</label>
+          <textarea id="inputTitle" placeholder="大标题…（可换行）" rows="2">静谧的山谷</textarea>
+          <div class="slider-row">
+            <span class="sr-label">字号</span>
+            <input type="range" class="sr-slider" id="titleFsSlider" min="0.5" max="6" step="0.05" value="2.2">
+            <span class="sr-value" id="titleFsVal">2.2</span>
+          </div>
+          <div class="slider-row" style="gap:4px">
+            <select class="ic-select" id="titleWeightSelect" style="flex:0.5;padding:2px 2px;font-size:0.6rem">
+              <option value="400">常规</option>
+              <option value="700">加粗</option>
+              <option value="900" selected>特粗</option>
+            </select>
+            <span class="sr-label" style="min-width:16px">距</span>
+            <input type="range" class="sr-slider" id="titleSpacingSlider" min="-5" max="20" step="1" value="-2">
+            <span class="sr-value" id="titleSpacingVal">-0.02</span>
+          </div>
+        </div>
+        <div class="input-field">
+          <label>副标题</label>
+          <textarea id="inputSubtitle" placeholder="副标题…" rows="1">Silent Valley · 2025</textarea>
+          <div class="slider-row">
+            <span class="sr-label">字号</span>
+            <input type="range" class="sr-slider" id="subtitleFsSlider" min="0.4" max="4" step="0.05" value="0.85">
+            <span class="sr-value" id="subtitleFsVal">0.85</span>
+          </div>
+          <div class="slider-row" style="gap:4px">
+            <select class="ic-select" id="subtitleWeightSelect" style="flex:0.5;padding:2px 2px;font-size:0.6rem">
+              <option value="400">常规</option>
+              <option value="500" selected>中等</option>
+              <option value="700">加粗</option>
+            </select>
+            <span class="sr-label" style="min-width:16px">距</span>
+            <input type="range" class="sr-slider" id="subtitleSpacingSlider" min="-5" max="20" step="1" value="0">
+            <span class="sr-value" id="subtitleSpacingVal">0</span>
+          </div>
+        </div>
+        <div class="input-field">
+          <label>正文</label>
+          <textarea id="inputBody" placeholder="正文内容…（可换行）" rows="4">在离城市很远的地方，有一座被遗忘的山谷。那里没有名字，没有路标，只有风穿过松林时留下的低语。</textarea>
+          <div class="slider-row">
+            <span class="sr-label">字号</span>
+            <input type="range" class="sr-slider" id="bodyFsSlider" min="0.3" max="3" step="0.05" value="0.70">
+            <span class="sr-value" id="bodyFsVal">0.70</span>
+          </div>
+          <div class="slider-row" style="gap:4px">
+            <select class="ic-select" id="bodyWeightSelect" style="flex:0.5;padding:2px 2px;font-size:0.6rem">
+              <option value="300">细</option>
+              <option value="400" selected>常规</option>
+              <option value="700">加粗</option>
+            </select>
+            <span class="sr-label" style="min-width:16px">距</span>
+            <input type="range" class="sr-slider" id="bodySpacingSlider" min="-5" max="20" step="1" value="0">
+            <span class="sr-value" id="bodySpacingVal">0</span>
+          </div>
+        </div>
+        <div class="upload-area">
+          <input type="file" id="imageInput" accept="image/*">
+          <div class="upload-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            上传图片
+          </div>
+        </div>
+        <div class="upload-preview" id="uploadPreview">
+          <img id="previewImg" src="" alt="">
+          <button class="remove-img" id="removeImgBtn" title="移除图片">✕</button>
+        </div>
+      </div>
+    </section>
+
+      <h3>配色方案</h3>
+      <div class="color-swatches" id="colorSwatches">
+        <button class="swatch active" data-color="black" title="经典黑"></button>
+        <button class="swatch" data-color="white" title="简约白"></button>
+        <button class="swatch" data-color="blue" title="深邃蓝"></button>
+        <button class="swatch" data-color="red" title="朱砂红"></button>
+        <button class="swatch" data-color="green" title="松柏绿"></button>
+        <button class="swatch" data-color="gold" title="琥珀金"></button>
+      </div>
+    </section>
+
+    <!-- Layout Schemes -->
+    <section class="panel">
+      <h3>排版方案</h3>
+      <div class="layout-grid" id="layoutGrid">
+        <button class="layout-btn active" data-layout="centered">
+          <span class="icon"><span style="width:18px;height:2px"></span></span>
+          居中
+        </button>
+        <button class="layout-btn" data-layout="left">
+          <span class="icon"><span style="width:14px;height:2px;margin-right:auto"></span></span>
+          左对齐
+        </button>
+        <button class="layout-btn" data-layout="grid">
+          <span class="icon"><span style="width:8px;height:8px;display:inline-block;border:1px solid"></span></span>
+          网格
+        </button>
+        <button class="layout-btn" data-layout="asymmetric">
+          <span class="icon"><span style="width:12px;height:10px;border-radius:1px"></span><span style="width:4px;height:12px"></span></span>
+          不对称
+        </button>
+        <button class="layout-btn" data-layout="split">
+          <span class="icon"><span style="width:8px;height:14px;display:inline-block;border:1px solid;background:transparent!important"></span><span style="width:8px;height:14px"></span></span>
+          分割
+        </button>
+        <button class="layout-btn" data-layout="fullbleed">
+          <span class="icon"><span style="width:18px;height:14px;border:1px solid"></span></span>
+          满版
+        </button>
+        <button class="layout-btn" data-layout="minimal">
+          <span class="icon"><span style="width:12px;height:2px;margin-right:auto"></span></span>
+          极简
+        </button>
+        <button class="layout-btn" data-layout="diagonal">
+          <span class="icon"><span style="width:14px;height:2px;transform:rotate(15deg)"></span></span>
+          斜切
+        </button>
+      </div>
+    </section>
+
+  </aside>
+
+  <!-- ===== Preview Canvas ===== -->
+  <section class="canvas-area">
+    <div class="preview-container" id="previewContainer">
+      <div id="preview" class="theme-black"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ==============================================================
+   STATE
+   ============================================================== */
+const state = {
+  title: '静谧的山谷',
+  subtitle: 'Silent Valley · 2025',
+  body: '在离城市很远的地方，有一座被遗忘的山谷。那里没有名字，没有路标，只有风穿过松林时留下的低语。',
+  image: null,
+  colorScheme: 'black',
+  layout: 'centered',
+  fontFamily: 'sans',
+  titleFs: 2.2,
+  subtitleFs: 0.85,
+  bodyFs: 0.7,
+  titleWeight: '900',
+  subtitleWeight: '500',
+  bodyWeight: '400',
+  titleSpacing: -0.02,
+  subtitleSpacing: 0,
+  bodySpacing: 0,
+  uppercase: false
+};
+
+/* ==============================================================
+   DOM REFS
+   ============================================================== */
+const $ = id => document.getElementById(id);
+const previewEl = $('preview');
+const inputTitle = $('inputTitle');
+const inputSubtitle = $('inputSubtitle');
+const inputBody = $('inputBody');
+const imageInput = $('imageInput');
+const previewImg = $('previewImg');
+const uploadPreview = $('uploadPreview');
+const removeImgBtn = $('removeImgBtn');
+const colorSwatches = $('colorSwatches');
+const layoutGrid = $('layoutGrid');
+const titleFsSlider = $('titleFsSlider');
+const subtitleFsSlider = $('subtitleFsSlider');
+const bodyFsSlider = $('bodyFsSlider');
+const titleFsVal = $('titleFsVal');
+const subtitleFsVal = $('subtitleFsVal');
+const bodyFsVal = $('bodyFsVal');
+const titleWeightSelect = $('titleWeightSelect');
+const subtitleWeightSelect = $('subtitleWeightSelect');
+const bodyWeightSelect = $('bodyWeightSelect');
+const titleSpacingSlider = $('titleSpacingSlider');
+const subtitleSpacingSlider = $('subtitleSpacingSlider');
+const bodySpacingSlider = $('bodySpacingSlider');
+const titleSpacingVal = $('titleSpacingVal');
+const subtitleSpacingVal = $('subtitleSpacingVal');
+const bodySpacingVal = $('bodySpacingVal');
+
+/* ==============================================================
+   COLOR SCHEMES
+   ============================================================== */
+const colorThemeClass = {
+  black: 'theme-black',
+  white: 'theme-white',
+  blue: 'theme-blue',
+  red: 'theme-red',
+  green: 'theme-green',
+  gold: 'theme-gold'
+};
+
+/* ==============================================================
+   LAYOUT RENDERERS
+   Each receives { title, subtitle, body, image } and returns HTML
+   ============================================================== */
+const layoutRenderers = {
+
+  centered(d) {
+    return `<div class="l-content">
+      ${d.image ? `<div class="l-image"><img src="${d.image}" alt=""></div>` : `<div class="l-accent-bar"></div>`}
+      <div class="l-title">${esc(d.title)}</div>
+      <div class="l-subtitle">${esc(d.subtitle)}</div>
+      <div class="l-body">${esc(d.body)}</div>
+    </div>`;
+  },
+
+  left(d) {
+    return `<div class="l-content">
+      ${d.image ? `<div class="l-image"><img src="${d.image}" alt=""></div>` : `<div class="l-accent-bar"></div>`}
+      <div class="l-title">${esc(d.title)}</div>
+      <div class="l-subtitle">${esc(d.subtitle)}</div>
+      <div class="l-body">${esc(d.body)}</div>
+    </div>`;
+  },
+
+  grid(d) {
+    return `<div class="l-content">
+      <div class="l-image">${d.image ? `<img src="${d.image}" alt="">` : `<div class="l-accent-bar" style="width:40%;height:3px;margin:auto"></div>`}</div>
+      <div class="cell-text">
+        <div class="l-title">${esc(d.title)}</div>
+        <div class="l-subtitle">${esc(d.subtitle)}</div>
+        <div class="l-accent-bar"></div>
+      </div>
+      <div class="cell-body">
+        <div class="l-body">${esc(d.body)}</div>
+      </div>
+    </div>`;
+  },
+
+  asymmetric(d) {
+    return `<div class="l-content">
+      <div class="l-image">${d.image ? `<img src="${d.image}" alt="">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.7rem">image</div>`}</div>
+      <div class="l-accent-bar"></div>
+      <div class="l-title">${esc(d.title)}</div>
+      <div class="l-subtitle">${esc(d.subtitle)}</div>
+      <div class="l-body">${esc(d.body)}</div>
+    </div>`;
+  },
+
+  split(d) {
+    return `<div class="l-content">
+      <div class="l-image">${d.image ? `<img src="${d.image}" alt="">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.7rem">image</div>`}</div>
+      <div class="split-text">
+        <div class="l-accent-bar"></div>
+        <div class="l-title">${esc(d.title)}</div>
+        <div class="l-subtitle">${esc(d.subtitle)}</div>
+        <div class="l-body">${esc(d.body)}</div>
+      </div>
+    </div>`;
+  },
+
+  fullbleed(d) {
+    return `<div class="l-content">
+      <div class="l-image">${d.image ? `<img src="${d.image}" alt="">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.7rem;background:var(--light-bg)">background</div>`}</div>
+      <div class="full-text">
+        <div class="l-accent-bar"></div>
+        <div class="l-title">${esc(d.title)}</div>
+        <div class="l-subtitle">${esc(d.subtitle)}</div>
+        <div class="l-body">${esc(d.body)}</div>
+      </div>
+    </div>`;
+  },
+
+  minimal(d) {
+    return `<div class="l-content">
+      ${d.image ? `<div class="l-image"><img src="${d.image}" alt=""></div>` : `<div class="l-accent-bar"></div>`}
+      <div class="l-title">${esc(d.title)}</div>
+      <div class="l-subtitle">${esc(d.subtitle)}</div>
+      <div class="l-body">${esc(d.body)}</div>
+    </div>`;
+  },
+
+  diagonal(d) {
+    return `<div class="l-content">
+      <div class="l-image">${d.image ? `<img src="${d.image}" alt="">` : `<div style="width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10%;color:var(--muted);font-size:0.7rem">image</div>`}</div>
+      <div class="l-accent-bar"></div>
+      <div class="l-title">${esc(d.title)}</div>
+      <div class="l-subtitle">${esc(d.subtitle)}</div>
+      <div class="l-body">${esc(d.body)}</div>
+    </div>`;
+  }
+};
+
+/* Layout → CSS class mapping */
+const layoutClass = {
+  centered: 'layout-centered',
+  left: 'layout-left',
+  grid: 'layout-grid-view',
+  asymmetric: 'layout-asymmetric',
+  split: 'layout-split',
+  fullbleed: 'layout-fullbleed',
+  minimal: 'layout-minimal',
+  diagonal: 'layout-diagonal'
+};
+
+/* ==============================================================
+   UTILITY
+   ============================================================== */
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+/* ==============================================================
+   RENDER
+   ============================================================== */
+function render() {
+  const data = {
+    title: state.title || ' ',
+    subtitle: state.subtitle || ' ',
+    body: state.body || ' ',
+    image: state.image
+  };
+
+  // Build HTML from the current layout renderer
+  const fn = layoutRenderers[state.layout];
+  const html = fn ? fn(data) : layoutRenderers.centered(data);
+
+  // Apply theme class
+  const themeClass = colorThemeClass[state.colorScheme] || 'theme-black';
+  previewEl.className = themeClass + ' ' + (layoutClass[state.layout] || 'layout-centered');
+
+  // Typography CSS variables
+  const fontFamilies = {
+    sans: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC",sans-serif',
+    serif: 'Georgia,"Songti SC","Noto Serif SC","Times New Roman",serif',
+    mono: '"SF Mono","Fira Code","Menlo",Consolas,monospace'
+  };
+  previewEl.style.setProperty('--title-fs', state.titleFs + 'rem');
+  previewEl.style.setProperty('--subtitle-fs', state.subtitleFs + 'rem');
+  previewEl.style.setProperty('--body-fs', state.bodyFs + 'rem');
+  previewEl.style.setProperty('--title-fw', state.titleWeight);
+  previewEl.style.setProperty('--title-tt', state.uppercase ? 'uppercase' : 'none');
+  previewEl.style.fontFamily = fontFamilies[state.fontFamily] || fontFamilies.sans;
+  previewEl.style.setProperty('--subtitle-fw', state.subtitleWeight);
+  previewEl.style.setProperty('--body-fw', state.bodyWeight);
+  previewEl.style.setProperty('--title-ls', state.titleSpacing + 'em');
+  previewEl.style.setProperty('--subtitle-ls', state.subtitleSpacing + 'em');
+  previewEl.style.setProperty('--body-ls', state.bodySpacing + 'em');
+
+  previewEl.innerHTML = html;
+}
+
+/* ==============================================================
+   EVENT BINDINGS
+   ============================================================== */
+
+// Text inputs
+inputTitle.addEventListener('input', () => { state.title = inputTitle.value; render(); });
+inputSubtitle.addEventListener('input', () => { state.subtitle = inputSubtitle.value; render(); });
+inputBody.addEventListener('input', () => { state.body = inputBody.value; render(); });
+
+// Image upload
+imageInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    state.image = ev.target.result;
+    previewImg.src = state.image;
+    uploadPreview.classList.add('has-image');
+    render();
+  };
+  reader.readAsDataURL(file);
+});
+
+removeImgBtn.addEventListener('click', () => {
+  state.image = null;
+  imageInput.value = '';
+  uploadPreview.classList.remove('has-image');
+  previewImg.src = '';
+  render();
+});
+
+// Color swatches
+colorSwatches.addEventListener('click', (e) => {
+  const btn = e.target.closest('.swatch');
+  if (!btn) return;
+  colorSwatches.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.colorScheme = btn.dataset.color;
+  render();
+});
+
+// Layout buttons
+layoutGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('.layout-btn');
+  if (!btn) return;
+  layoutGrid.querySelectorAll('.layout-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.layout = btn.dataset.layout;
+  render();
+});
+
+
+// Font sizes (title, subtitle, body)
+titleFsSlider.addEventListener('input', () => {
+  state.titleFs = parseFloat(titleFsSlider.value);
+  titleFsVal.textContent = titleFsSlider.value;
+  render();
+});
+subtitleFsSlider.addEventListener('input', () => {
+  state.subtitleFs = parseFloat(subtitleFsSlider.value);
+  subtitleFsVal.textContent = subtitleFsSlider.value;
+  render();
+});
+bodyFsSlider.addEventListener('input', () => {
+  state.bodyFs = parseFloat(bodyFsSlider.value);
+  bodyFsVal.textContent = bodyFsSlider.value;
+  render();
+});
+
+// Title weight
+// Title weight (per-element)
+titleWeightSelect.addEventListener('change', () => {
+  state.titleWeight = titleWeightSelect.value;
+  render();
+});
+subtitleWeightSelect.addEventListener('change', () => {
+  state.subtitleWeight = subtitleWeightSelect.value;
+  render();
+});
+bodyWeightSelect.addEventListener('change', () => {
+  state.bodyWeight = bodyWeightSelect.value;
+  render();
+});
+
+// Letter spacing (per-element)
+titleSpacingSlider.addEventListener('input', () => {
+  const v = parseInt(titleSpacingSlider.value, 10);
+  state.titleSpacing = v / 100;
+  titleSpacingVal.textContent = v === 0 ? '0' : (v > 0 ? '+' : '') + (v / 100);
+  render();
+});
+subtitleSpacingSlider.addEventListener('input', () => {
+  const v = parseInt(subtitleSpacingSlider.value, 10);
+  state.subtitleSpacing = v / 100;
+  subtitleSpacingVal.textContent = v === 0 ? '0' : (v > 0 ? '+' : '') + (v / 100);
+  render();
+});
+bodySpacingSlider.addEventListener('input', () => {
+  const v = parseInt(bodySpacingSlider.value, 10);
+  state.bodySpacing = v / 100;
+  bodySpacingVal.textContent = v === 0 ? '0' : (v > 0 ? '+' : '') + (v / 100);
+  render();
+});
+
+
+/* ==============================================================
+   INIT
+   ============================================================== */
+render();
+
+// Expose state for debugging
+window.__state = state;
+</script>
+</body>
+</html>
